@@ -1366,3 +1366,14 @@ img {
         animation: none;
     }
 }
+
+/* Phones: nothing may widen the page. Mobile Safari/Chrome ignore overflow-x on html/body for the
+   viewport, so each section clips its own decorative overflow (orbit ring, glows). */
+html, body { overflow-x: clip; max-width: 100%; }
+section, footer, .hero-visual { overflow-x: clip; }
+@supports not (overflow: clip) {
+    section, footer { overflow-x: hidden; }
+}
+@media (max-width: 768px) {
+    .orbit-ring { inset: -8px; }
+}
