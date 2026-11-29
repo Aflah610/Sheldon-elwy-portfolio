@@ -1172,3 +1172,197 @@ h4 {
         gap: 20px;
     }
 }
+
+/* ---------- Phones and small tablets ---------- */
+html,
+body {
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 14px 0;
+    }
+
+    /* The menu opens as a full-width panel under the bar. */
+    .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 12px 20px 20px;
+        background: rgba(10, 10, 12, 0.98);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-links.open .nav-link,
+    .nav-links.open .nav-btn {
+        display: flex;
+        padding: 14px 4px;
+        font-size: 1.1rem;
+    }
+
+    .nav-links.open .nav-btn {
+        justify-content: center;
+        margin-top: 8px;
+    }
+
+    .mobile-menu-btn {
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 7px;
+    }
+
+    .hero-section {
+        min-height: auto;
+        padding-top: 110px;
+        padding-bottom: 60px;
+    }
+
+    .hero-content {
+        gap: 40px;
+    }
+
+    /* The visual goes first on a phone and fits the screen. */
+    .hero-visual {
+        order: -1;
+    }
+
+    .avatar-container {
+        width: min(350px, 70vw);
+        height: min(350px, 70vw);
+    }
+
+    .avatar-wrapper {
+        width: min(280px, 65vw);
+        height: min(280px, 65vw);
+    }
+
+    .orbit-ring {
+        top: -14px;
+        left: -14px;
+        right: -14px;
+        bottom: -14px;
+    }
+
+    .orb {
+        transform: scale(0.6);
+    }
+
+    .hero-stats {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .section {
+        padding: 80px 0;
+    }
+
+    .section-header {
+        margin-bottom: 40px;
+    }
+
+    .section-title {
+        font-size: 2.3rem;
+    }
+
+    .exp-image {
+        width: 100%;
+        height: auto;
+        max-width: none;
+        padding: 16px;
+    }
+
+    .social-links-large {
+        gap: 16px;
+    }
+
+    .social-btn {
+        width: 120px;
+        height: 120px;
+    }
+
+    .scroll-indicator {
+        display: none;
+    }
+
+    /* Hover slides don't make sense on touch and can push content sideways. */
+    .feature-tag:hover {
+        transform: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .hero-title {
+        font-size: 2.4rem;
+    }
+
+    .hero-description {
+        font-size: 1rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons > * {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+    }
+
+    .stat-divider {
+        display: none;
+    }
+
+    .section {
+        padding: 64px 0;
+    }
+
+    .section-title {
+        font-size: 1.9rem;
+    }
+
+    .experience-item {
+        padding: 20px;
+    }
+
+    .service-card,
+    .why-card {
+        padding: 24px;
+    }
+
+    .social-btn {
+        width: calc(50% - 8px);
+        height: 110px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .orbit-ring,
+    .scan-line {
+        animation: none;
+    }
+}

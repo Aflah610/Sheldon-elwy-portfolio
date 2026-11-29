@@ -160,38 +160,21 @@ counters.forEach(counter => {
     counterObserver.observe(counter);
 });
 
-// Mobile Menu
+// Mobile Menu: a class instead of inline styles, so the desktop menu always comes back and a tap on a link closes it.
 const mobileBtn = document.getElementById('mobileMenuBtn');
 const navLinks = document.getElementById('navLinks');
 
-if (mobileBtn) {
-    mobileBtn.addEventListener('click', () => {
-        const isOpen = navLinks.style.display === 'flex';
-        
-        if (isOpen) {
-            navLinks.style.display = 'none';
-        } else {
-            navLinks.style.display = 'flex';
-            navLinks.style.flexDirection = 'column';
-            navLinks.style.position = 'absolute';
-            navLinks.style.top = '70px';
-            navLinks.style.left = '0';
-            navLinks.style.width = '100%';
-            navLinks.style.background = 'rgba(10, 10, 12, 0.98)';
-            navLinks.style.padding = '20px';
-            navLinks.style.borderBottom = '1px solid rgba(255, 255, 255, 0.1)';
-            navLinks.style.backdropFilter = 'blur(20px)';
-            navLinks.style.gap = '20px';
-        }
-    });
-
-    navLinks.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            if (window.innerWidth <= 768) {
-                navLinks.style.display = 'none';
-            }
-        });
-    });
+if (mobileBtn && navLinks) {
+    const setOpen = (open) => {
+        navLinks.classList.toggle('open', open);
+        mobileBtn.classList.toggle('open', open);
+        mobileBtn.setAttribute('aria-expanded', String(open));
+        document.body.classList.toggle('menu-open', open);
+    };
+    mobileBtn.addEventListener('click', () => setOpen(!navLinks.classList.contains('open')));
+    navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+    window.addEventListener('resize', () => { if (window.innerWidth > 768) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
 }
 
 // Scroll Progress
